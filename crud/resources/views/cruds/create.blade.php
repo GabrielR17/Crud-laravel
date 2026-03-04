@@ -4,127 +4,204 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nueva Inscripción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        /* Estilos básicos para el cuerpo y el formulario */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding-top: 50px;
-            margin: 0;
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --accent: #6c63ff;
+            --text: #e8eaf0;
+            --muted: #7b7f96;
+            --border: rgba(255,255,255,0.08);
+            --radius: 16px;
         }
 
-        form {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(108,99,255,0.1) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
             width: 100%;
-            max-width: 400px;
-            margin-top: 20px;
+            max-width: 460px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.35s ease;
+        }
+
+        .card-header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .icon-wrap {
+            width: 52px;
+            height: 52px;
+            background: rgba(108,99,255,0.15);
+            border: 1px solid rgba(108,99,255,0.3);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 16px;
         }
 
         h1 {
-            text-align: center;
-            color: #555;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
         }
 
-        /* Estilo para los campos de texto y correo */
+        .card-header p {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-top: 6px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
         input[type="text"],
         input[type="email"] {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
         }
 
-        /* Estilo para las etiquetas (labels) */
-        label {
-            display: block;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
+        input:focus {
+            border-color: var(--accent);
+            background: rgba(108,99,255,0.06);
+            box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
         }
 
-        /* Contenedor para los botones que estén en la misma fila */
-        .button-container {
+        input::placeholder { color: rgba(255,255,255,0.2); }
+
+        .btn-row {
             display: flex;
-            justify-content: space-around;
-            margin-top: 20px;
+            gap: 12px;
+            margin-top: 28px;
         }
 
-        /* Estilos para los botones */
-        .form-button {
-            padding: 12px 20px;
-            gap: 10px;
+        .btn-save {
+            flex: 1;
+            padding: 13px;
+            background: var(--accent);
+            color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
-            font-size: 16px;
-            width: 31%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+        }
+
+        .btn-save:hover {
+            background: #7d75ff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(108,99,255,0.45);
+        }
+
+        .btn-back {
+            padding: 13px 20px;
+            background: rgba(255,255,255,0.05);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             text-decoration: none;
-            display: inline-block;
-            text-align: center;
-            transition: background-color 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
         }
 
-        /* Estilo del botón de "Guardar" */
-        .save-button {
-            background-color: #007bff;
-            color: white;
+        .btn-back:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
         }
 
-        .save-button:hover {
-            background-color: #0056b3;
-        }
-
-        /* Estilo para el botón de "Atrás" */
-        .back-button {
-            background-color: #6c757d;
-            color: white;
-        }
-
-        .back-button:hover {
-            background-color: #5a6268;
-        }
-
-        /* Estilo para el nuevo botón "Cancelar" */
-        .cancel-button {
-            background-color: #dc3545;
-            color: white;
-        }
-
-        .cancel-button:hover {
-            background-color: #c82333;
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-    <h1>Nueva Inscripción</h1>
-    <form method="POST" action="{{ route('usuarios.store') }}">
-        @csrf
-        <label for="codigo">Código:</label>
-        <input type="text" id="codigo" name="codigo" placeholder="Código" required>
-
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
-
-        <label for="correo">Correo:</label>
-        <input type="email" id="correo" name="correo" placeholder="Correo" required>
-
-        <div class="button-container">
-            <a href="{{ route('usuarios.index') }}" class="form-button back-button">Atrás</a>
-            <button type="submit" class="form-button save-button">Guardar</button>
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-wrap">✦</div>
+            <h1>Nueva Inscripción</h1>
+            <p>Completa los campos para registrar un usuario</p>
         </div>
-    </form>
+
+        <form method="POST" action="{{ route('usuarios.store') }}">
+            @csrf
+
+            <div class="form-group">
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" name="codigo" placeholder="Ej: 12345" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="Ej: juan@correo.com" required>
+            </div>
+
+            <div class="btn-row">
+                <a href="{{ route('usuarios.index') }}" class="btn-back">← Atrás</a>
+                <button type="submit" class="btn-save">Guardar registro</button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>

@@ -4,111 +4,219 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Inscripción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 50px;
-            margin: 0;
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --accent: #43e97b;
+            --accent-dim: rgba(67,233,123,0.12);
+            --accent-border: rgba(67,233,123,0.25);
+            --text: #e8eaf0;
+            --muted: #7b7f96;
+            --border: rgba(255,255,255,0.08);
+            --radius: 16px;
         }
 
-        .container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(67,233,123,0.07) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
             width: 100%;
-            max-width: 500px;
+            max-width: 460px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.35s ease;
+        }
+
+        .card-header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .icon-wrap {
+            width: 52px;
+            height: 52px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 16px;
         }
 
         h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
         }
+
+        .card-header p {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-top: 6px;
+        }
+
+        .form-group { margin-bottom: 20px; }
 
         label {
             display: block;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
         }
 
         input[type="text"],
-        input[type="email"],
-        select {
+        input[type="email"] {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
         }
 
-        button {
-            padding: 12px 20px;
+        input:focus {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+            box-shadow: 0 0 0 3px rgba(67,233,123,0.1);
+        }
+
+        input[readonly] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.2); }
+
+        .readonly-hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-update {
+            flex: 1;
+            padding: 13px;
+            background: var(--accent);
+            color: #0f1117;
             border: none;
-            border-radius: 4px;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
             cursor: pointer;
-            font-size: 16px;
-            margin-top: 10px;
-            width: 100%;
-            transition: background-color 0.3s ease;
+            transition: all 0.2s;
+            box-shadow: 0 4px 20px rgba(67,233,123,0.2);
         }
 
-        button[type="submit"] {
-            background-color: #28a745;
-            color: white;
-        }
-
-        button[type="submit"]:hover {
-            background-color: #1e7e34;
+        .btn-update:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(67,233,123,0.35);
         }
 
         .btn-back {
-            margin-top: 5px;
-            width: 100%;
-            background-color: #007bff;
-            color: white;
-            text-align: center;
-            display: inline-block;
+            padding: 13px 20px;
+            background: rgba(255,255,255,0.05);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
         }
 
         .btn-back:hover {
-            background-color: #0056b3;
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Editar Inscripción</h1>
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-wrap">✎</div>
+            <h1>Editar Inscripción</h1>
+            <p>Modifica los datos del usuario</p>
+        </div>
+
         <form method="POST" action="{{ route('usuarios.update', $usuario->codigo) }}">
             @csrf
             @method('PUT')
 
-            <label for="codigo">Código:</label>
-            <input type="text" id="codigo" name="codigo" value="{{ $usuario->codigo }}" readonly>
+            <div class="form-group">
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" name="codigo" value="{{ $usuario->codigo }}" readonly>
+                <span class="readonly-hint">El código no puede modificarse</span>
+            </div>
 
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" value="{{ $usuario->nombre }}" required>
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" value="{{ $usuario->nombre }}" required>
+            </div>
 
-            <label for="correo">Correo:</label>
-            <input type="email" id="correo" name="correo" value="{{ $usuario->correo }}" required>
+            <div class="form-group">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" value="{{ $usuario->correo }}" required>
+            </div>
 
-            <button type="submit">Actualizar</button>
+            <div class="btn-row">
+                <a href="{{ route('usuarios.index') }}" class="btn-back">← Volver</a>
+                <button type="submit" class="btn-update">Actualizar</button>
+            </div>
         </form>
-
-        <!-- Botón para volver al Index -->
-        <a href="{{ route('usuarios.index') }}" class="btn-back">
-            <button type="button" class="btn-back">Volver al listado</button>
-        </a>
     </div>
 </body>
 </html>
